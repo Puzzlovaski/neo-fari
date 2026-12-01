@@ -167,12 +167,12 @@ export const Page: React.FC<{
             zIndex: zIndex.navBar,
           }}
         >
-          <Box sx={{ padding: ".5rem 2.5rem" }}>
+          <Box sx={{ padding: isLive ? ".25rem 2rem" : ".5rem 2.5rem" }}>
             <Toolbar
               sx={{
                 margin: "0 auto",
                 maxWidth: FariToolbarMaxWidth,
-                minHeight: "72px",
+                minHeight: isLive ? "48px" : "72px",
                 width: "100%",
                 padding: "0",
                 position: "relative",
@@ -194,7 +194,7 @@ export const Page: React.FC<{
                         component="img"
                         alt="Fari"
                         sx={{
-                          height: "3.5rem",
+                          height: isLive ? "2.25rem" : "3.5rem",
                           cursor: "pointer",
                         }}
                         src={Images.logoWhiteSvg}

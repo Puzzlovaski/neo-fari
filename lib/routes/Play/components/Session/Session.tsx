@@ -317,18 +317,13 @@ export function Session(props: {
       />
       <Box
         sx={{
-          padding: "2rem",
+          padding: "8px",
           top: "0",
-          bottom: "10rem",
+          bottom: "3.5rem",
           position: "absolute",
           width: "100%",
           overflow: "auto",
-          height: {
-            xs: "calc(100vh - 12rem)",
-            sm: "calc(100vh - 12rem)",
-            md: "calc(100vh - 12em)",
-            lg: "calc(100vh - 10em)",
-          },
+          height: "calc(100vh - 7.5rem)",
         }}
       >
         {renderPauseDialog()}

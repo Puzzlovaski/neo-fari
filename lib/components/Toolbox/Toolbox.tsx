@@ -45,7 +45,7 @@ export function Toolbox(props: {
       <Box
         sx={{
           width: "100%",
-          height: "6rem",
+          height: "3.5rem",
           position: "fixed",
           background: theme.palette.background.paper,
           boxShadow: theme.shadows[16],
@@ -59,8 +59,8 @@ export function Toolbox(props: {
             maxWidth: "1920px",
             height: "100%",
             margin: "0 auto",
-            paddingLeft: "2rem",
-            paddingRight: "2rem",
+            paddingLeft: "1.5rem",
+            paddingRight: "1.5rem",
           }}
         >
           <Grid
