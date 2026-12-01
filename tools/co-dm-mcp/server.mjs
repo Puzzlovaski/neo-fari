@@ -22,9 +22,16 @@ import { z } from "zod";
 
 // Same public key the fari-app web bundle ships
 // (lib/services/liveblocks/makeLiveBlocksClient.ts) — not a secret, it's
-// already shipped to every browser that loads the app.
-const LIVEBLOCKS_PUBLIC_KEY =
-  "pk_prod_DW7rLdIMrMduCwv9ETNWBueq2ih0mUFHJdeisqaw15jZtJrLb6Z_G80IjQS_kBW8";
+// already shipped to every browser that loads the app. Must point at the
+// same Liveblocks project as the deployed web app or rooms won't match.
+const LIVEBLOCKS_PUBLIC_KEY = process.env.VITE_LIVEBLOCKS_PUBLIC_KEY;
+
+if (!LIVEBLOCKS_PUBLIC_KEY) {
+  throw new Error(
+    "Missing VITE_LIVEBLOCKS_PUBLIC_KEY env var. Set it in .mcp.json's " +
+      "fari-co-dm.env, matching the key the web app uses."
+  );
+}
 
 const client = createClient({ publicApiKey: LIVEBLOCKS_PUBLIC_KEY });
 

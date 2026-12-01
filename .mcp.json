@@ -4,7 +4,9 @@
       "type": "stdio",
       "command": "node",
       "args": ["/home/pruk/fari-app/tools/co-dm-mcp/server.mjs"],
-      "env": {}
+      "env": {
+        "VITE_LIVEBLOCKS_PUBLIC_KEY": "pk_prod_jVPDR2_PxipcCr0_J9Mk5qNNaU3lGtr0fYPGWG6nRQwkI5wuq9KLyl5gGZds-23Y"
+      }
     }
   }
 }

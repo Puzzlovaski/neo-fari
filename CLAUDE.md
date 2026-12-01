@@ -2,6 +2,15 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## What this is
+
+**Neo Fari** — a personal fork of [Fari](https://github.com/farirpgs/fari-app) (AGPL-3.0), stripped of the public-product chrome (sponsor widgets, changelog, cookie consent, marketing footer) for private games with friends. Hosted on its own Netlify site + its own Liveblocks project, not upstream's.
+
+- `origin` points at `Puzzlovaski/neo-fari`, not `farirpgs/fari-app` — don't assume PRs/issues go upstream.
+- Liveblocks public key is **not** hardcoded; it's read from `VITE_LIVEBLOCKS_PUBLIC_KEY` (`.env` locally, a Netlify env var in production). See `.env.example`.
+- `tools/co-dm-mcp/server.mjs` is a separate MCP server (configured in `.mcp.json`, server name `fari-co-dm`) that lets Claude read a live `/play` room's scene and create/update index cards as a scoped "co-DM". It needs its **own** copy of the same `VITE_LIVEBLOCKS_PUBLIC_KEY` passed via `.mcp.json`'s `env` — if the web app's key and the MCP server's key ever point at different Liveblocks projects, `get_scene` will silently return `null` for everything.
+- Open cleanup/feature work is tracked as cards in `.work/*.md` (see the `/work` skill) rather than issues — check there before assuming something hasn't been noticed yet.
+
 ## Commands
 
 ```sh
@@ -55,7 +64,7 @@ Characters have a versioned schema (V1–V4). `CharacterFactory` (`lib/domains/c
 
 ### Multiplayer (Liveblocks)
 
-The `/play` route uses Liveblocks v3 for real-time sync. Shared state is stored as `LiveObject`s (`scene`, `characters`, `session`, `chat`). Mutations use `useMutation` from `@liveblocks/react`. The public API key is hardcoded in `lib/services/liveblocks/makeLiveBlocksClient.ts`.
+The `/play` route uses Liveblocks v3 for real-time sync. Shared state is stored as `LiveObject`s (`scene`, `characters`, `session`, `chat`). Mutations use `useMutation` from `@liveblocks/react`. The public API key is read from `VITE_LIVEBLOCKS_PUBLIC_KEY` in `lib/services/liveblocks/makeLiveBlocksClient.ts` — throws at startup if unset, rather than falling back to a baked-in key.
 
 ### Domain Logic
 

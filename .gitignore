@@ -114,5 +114,11 @@ dist-ssr
 *.local
 .tsc
 
+# /work skill cards
+.work/
+
+# Claude Code local settings
+.claude/
+
 # @11ty/eleventy
 _site
