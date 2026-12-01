@@ -225,6 +225,12 @@ function PlayRoute() {
     if (event.type === "send-message") {
       chatManager.actions.sendMessage(event.payload.message);
     }
+    if (event.type === "co-dm-upsert-index-card") {
+      sceneManager.actions.upsertIndexCard(
+        event.payload.indexCard,
+        event.payload.indexCardType
+      );
+    }
     if (event.type === "ping") {
       broadcast(PlayerInteractionFactory.pong() as any, {
         shouldQueueEventIfNotReady: true,

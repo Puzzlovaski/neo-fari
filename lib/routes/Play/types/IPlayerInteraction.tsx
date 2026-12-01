@@ -50,6 +50,13 @@ export type IPlayerInteraction =
       payload: {
         message: IMessage;
       };
+    }
+  | {
+      type: "co-dm-upsert-index-card";
+      payload: {
+        indexCardType: IIndexCardType;
+        indexCard: IIndexCard;
+      };
     };
 
 export const PlayerInteractionFactory = {
@@ -116,6 +123,15 @@ export const PlayerInteractionFactory = {
     return {
       type: `send-message`,
       payload: { message },
+    };
+  },
+  coDmUpsertIndexCard(
+    indexCardType: IIndexCardType,
+    indexCard: IIndexCard
+  ): IPlayerInteraction {
+    return {
+      type: "co-dm-upsert-index-card",
+      payload: { indexCardType, indexCard },
     };
   },
 };

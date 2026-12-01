@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "fari-co-dm": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/home/pruk/fari-app/tools/co-dm-mcp/server.mjs"],
+      "env": {}
+    }
+  }
+}

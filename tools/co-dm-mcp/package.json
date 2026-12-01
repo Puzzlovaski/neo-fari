@@ -1,0 +1,13 @@
+{
+  "name": "fari-co-dm-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server letting an AI act as a scoped co-DM on a Fari /play room: read the live scene (including GM-private cards) and create/update index cards.",
+  "main": "server.mjs",
+  "dependencies": {
+    "@liveblocks/client": "^3.12.1",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.23.8"
+  }
+}

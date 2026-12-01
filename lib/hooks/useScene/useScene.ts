@@ -170,6 +170,23 @@ export function useScene() {
     );
   }
 
+  function upsertIndexCard(indexCard: IIndexCard, type: IIndexCardType) {
+    setScene(
+      produce((draft) => {
+        if (!draft) {
+          return;
+        }
+        const cards = draft.indexCards[type];
+        const index = cards.findIndex((c) => c.id === indexCard.id);
+        if (index === -1) {
+          cards.push(indexCard);
+        } else {
+          cards[index] = indexCard;
+        }
+      })
+    );
+  }
+
   function toggleIndexCardSection(
     indexCardToMove: IIndexCard,
     from: IIndexCardType
@@ -351,6 +368,7 @@ export function useScene() {
       setGroup,
       setNotes,
       updateIndexCard,
+      upsertIndexCard,
       updateName,
     },
   };
