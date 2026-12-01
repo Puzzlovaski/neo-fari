@@ -1,34 +1,24 @@
 import CasinoIcon from "@mui/icons-material/Casino";
-import ChatIcon from "@mui/icons-material/Chat";
 import ComputerIcon from "@mui/icons-material/Computer";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
-import FiberNewIcon from "@mui/icons-material/FiberNew";
-import ForumIcon from "@mui/icons-material/Forum";
-import GitHubIcon from "@mui/icons-material/GitHub";
-import InfoIcon from "@mui/icons-material/Info";
 import LightModeIcon from "@mui/icons-material/LightMode";
-import LocalCafeIcon from "@mui/icons-material/LocalCafe";
 import LocalLibraryIcon from "@mui/icons-material/LocalLibrary";
 import MenuIcon from "@mui/icons-material/Menu";
 import MenuBookIcon from "@mui/icons-material/MenuBook";
 import StorageIcon from "@mui/icons-material/Storage";
-import ThumbUpIcon from "@mui/icons-material/ThumbUp";
 import TranslateIcon from "@mui/icons-material/Translate";
 import AppBar from "@mui/material/AppBar";
 import Box, { BoxProps } from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Container from "@mui/material/Container";
 import Drawer from "@mui/material/Drawer";
 import Fade from "@mui/material/Fade";
 import Grid from "@mui/material/Grid";
 import Hidden from "@mui/material/Hidden";
 import IconButton from "@mui/material/IconButton";
-import Link from "@mui/material/Link";
 import Select from "@mui/material/Select";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import { ThemeProvider, useTheme } from "@mui/material/styles";
-import useMediaQuery from "@mui/material/useMediaQuery";
 import React, { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { Images } from "../../constants/Images";
@@ -44,11 +34,6 @@ import {
   IPossibleLanguages,
   PossibleLanguagesNames,
 } from "../../services/internationalization/InternationalizationService";
-import { AppButtonLink, AppLink } from "../AppLink/AppLink";
-import { CannyChangelog } from "../CannyChangelog/CannyChangelog";
-import { CookieConsent } from "../CookieConsent/CookieConsent";
-import { Kofi } from "../Kofi/Kofi";
-import { Patreon } from "../Patreon/Patreon";
 import { ScrollToTop } from "../ScrollToTop/ScrollToTop";
 import { NavLink, NavLinkCategory } from "./NavLink";
 
@@ -73,7 +58,6 @@ export const Page: React.FC<{
 }> = (props) => {
   const navigate = useNavigate();
   const theme = useTheme();
-  const isSmall = useMediaQuery(theme.breakpoints.down("md"));
   const [menuOpen, setMenuOpen] = useState(false);
   const [gameId, setGameId] = useState(gameIdSingleton);
   const shouldDisplayRejoinButton = gameId && !props.gameId;
@@ -143,193 +127,21 @@ export const Page: React.FC<{
     }
     return (
       <Box
-        // TODO: https://github.com/fariapp/fari/issues/212
         displayPrint="none"
         sx={{
-          paddingTop: "1rem",
-          borderTop: "1px solid #e0e0e0",
+          paddingTop: "1.5rem",
+          paddingBottom: "1.5rem",
+          borderTop: `1px solid ${theme.palette.divider}`,
         }}
       >
-        <CookieConsent />
-
-        <Container>
-          <Box py="1rem">
-            <Grid
-              container
-              justifyContent="space-between"
-              alignItems="center"
-              spacing={4}
-            >
-              <Grid item xs={isSmall ? 12 : undefined}>
-                <AppButtonLink
-                  to="https://farirpgs.com/discord"
-                  target="_blank"
-                  color="secondary"
-                  startIcon={<ChatIcon />}
-                >
-                  {t("home-route.sections.join-community.cta")}
-                </AppButtonLink>
-              </Grid>
-            </Grid>
-          </Box>
-          <Box py="1rem">
-            <Grid
-              container
-              justifyContent="space-between"
-              spacing={4}
-              alignItems="center"
-            >
-              <Grid item xs={isSmall ? 12 : undefined}>
-                <Typography>
-                  <Link
-                    href="https://www.netlify.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    underline="hover"
-                    color="secondary"
-                  >
-                    This site is powered by Netlify
-                  </Link>
-                </Typography>
-              </Grid>
-              <Grid item xs={isSmall ? 12 : undefined}>
-                <Typography>
-                  <AppLink
-                    to="/changelog"
-                    underline="always"
-                    color="secondary"
-                  >{`v${env.version}`}</AppLink>
-                </Typography>
-              </Grid>
-            </Grid>
-          </Box>
-
-          <Box py="1rem">
-            <Grid
-              container
-              justifyContent="space-between"
-              spacing={4}
-              alignItems="center"
-            >
-              <Grid item xs={isSmall ? 12 : undefined}>
-                <Kofi />
-              </Grid>
-
-              <Grid item>
-                <Patreon />
-              </Grid>
-            </Grid>
-          </Box>
-
-          <Grid container justifyContent="center">
-            <Grid item>
-              <a
-                href="https://farirpgs.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Box
-                  component="img"
-                  alt="Made By Fari RPGs"
-                  sx={{
-                    width: "400px",
-                    maxWidth: "100%",
-                  }}
-                  src={
-                    theme.palette.mode === "dark"
-                      ? Images.madeByFariRPGsWhite
-                      : Images.madeByFariRPGsBlack
-                  }
-                />
-              </a>
-            </Grid>
+        <Grid container justifyContent="center">
+          <Grid item>
+            <Typography variant="caption" color="textSecondary">
+              Based on Fate Core System and Fate Condensed, by Evil Hat
+              Productions, LLC — licensed under CC BY 3.0.
+            </Typography>
           </Grid>
-          <Grid container justifyContent="center">
-            <Grid item xs>
-              <Box mb=".5rem">
-                <Typography variant="caption" align="justify">
-                  The Fari RPGs, Fari App, Fari Games and Fari Community logos
-                  were designed by Ron Müller.
-                </Typography>
-              </Box>
-              <Box mb=".5rem">
-                <Typography variant="caption" align="justify">
-                  This site is not affiliated with Evil Hat Productions, LLC.
-                </Typography>
-              </Box>
-              <Box mb=".5rem">
-                <Typography variant="caption" align="justify">
-                  This work is based on Fate Core System and Fate Accelerated
-                  Edition (found at http://www.faterpg.com/), products of Evil
-                  Hat Productions, LLC, developed, authored, and edited by
-                  Leonard Balsera, Brian Engard, Jeremy Keller, Ryan Macklin,
-                  Mike Olson, Clark Valentine, Amanda Valentine, Fred Hicks, and
-                  Rob Donoghue, and licensed for our use under the Creative
-                  Commons Attribution 3.0 Unported license
-                  (http://creativecommons.org/licenses/by/3.0/).
-                </Typography>
-              </Box>
-              <Box mb=".5rem">
-                <Typography variant="caption" align="justify">
-                  This work is based on Fate Condensed (found at
-                  http://www.faterpg.com/), a product of Evil Hat Productions,
-                  LLC, developed, authored, and edited by PK Sullivan, Lara
-                  Turner, Leonard Balsera, Fred Hicks, Richard Bellingham,
-                  Robert Hanz, Ryan Macklin, and Sophie Lagacé, and licensed for
-                  our use under the Creative Commons Attribution 3.0 Unported
-                  license (http://creativecommons.org/licenses/by/3.0/).
-                </Typography>
-              </Box>
-              <Box mb=".5rem">
-                <Typography variant="caption" align="justify">
-                  The Fate Core font is © Evil Hat Productions, LLC and is used
-                  with permission. The Four Actions icons were designed by
-                  Jeremy Keller.
-                </Typography>
-              </Box>
-              <Box mb=".5rem">
-                <Typography variant="caption" align="justify">
-                  Fari uses icons available at{" "}
-                  <Link
-                    href="http://game-icons.net"
-                    target="_blank"
-                    rel="noreferrer"
-                    color={"secondary"}
-                    underline="hover"
-                  >
-                    http://game-icons.net
-                  </Link>{" "}
-                  and{" "}
-                  <Link
-                    href="https://icons8.com/icon/569/dice"
-                    target="_blank"
-                    color={"secondary"}
-                    rel="noreferrer"
-                    underline="hover"
-                  >
-                    Icons8
-                  </Link>
-                </Typography>
-              </Box>
-            </Grid>
-          </Grid>
-          <Grid container>
-            <Grid item>
-              <Box my=".5rem">
-                <Link
-                  href="https://www.iubenda.com/privacy-policy/97549620"
-                  target="_blank"
-                  rel="noreferrer"
-                  data-cy="page.privacy-policy"
-                  underline="hover"
-                  color={"secondary"}
-                >
-                  {t("page.privacy-policy")}
-                </Link>
-              </Box>
-            </Grid>
-          </Grid>
-        </Container>
+        </Grid>
       </Box>
     );
   }
@@ -454,13 +266,6 @@ export const Page: React.FC<{
                   flex: "1 1 auto",
                 }}
               />
-              <Hidden mdDown>
-                {!shouldDisplayRejoinButton && (
-                  <Box width="250px">
-                    <Patreon />
-                  </Box>
-                )}
-              </Hidden>
               {shouldDisplayRejoinButton && (
                 <ThemeProvider theme={highlight.highlightTheme}>
                   <Button
@@ -555,73 +360,6 @@ export const Page: React.FC<{
                 ]}
               />
             </Grid>
-            <Grid item xs={xsSize} sm={smSize} sx={itemClass}>
-              <NavLinkCategory
-                label={t("menu.resources")}
-                subNav={[
-                  {
-                    label: "Fari",
-                    links: [
-                      {
-                        href: "https://fari.canny.io/changelog",
-                        label: t("menu.whats-new"),
-                        icon: <FiberNewIcon />,
-                        target: "_blank",
-                      },
-                      // {
-                      //   to: "/feature-requests",
-                      //   label: t("menu.feature-requests"),
-                      //   icon: <EmojiObjectsIcon />,
-                      // },
-                      // {
-                      //   to: "/bugs",
-                      //   label: t("menu.report-a-bug"),
-                      //   icon: <BugReportIcon />,
-                      // },
-                      {
-                        href: "https://farirpgs.com/discord",
-                        label: t("menu.discord"),
-                        icon: <ForumIcon />,
-                        target: "_blank",
-                      },
-                    ],
-                  },
-                  {
-                    label: "Documents",
-                    links: [
-                      {
-                        href: "https://fari.games/en/resources/fari-rpgs/fari-app-wiki",
-                        label: t("menu.fari-wiki"),
-                        icon: <InfoIcon />,
-                      },
-                    ],
-                  },
-                  {
-                    label: "Support",
-                    links: [
-                      {
-                        href: "https://www.patreon.com/bePatron?u=43408921",
-                        label: t("menu.patreon"),
-                        icon: <ThumbUpIcon />,
-                        target: "_blank",
-                      },
-                      {
-                        href: "https://ko-fi.com/rpdeshaies",
-                        label: t("menu.ko-fi"),
-                        icon: <LocalCafeIcon />,
-                        target: "_blank",
-                      },
-                      {
-                        href: "https://github.com/fariapp/fari",
-                        label: t("menu.github"),
-                        icon: <GitHubIcon />,
-                        target: "_blank",
-                      },
-                    ],
-                  },
-                ]}
-              />
-            </Grid>
           </>
         )}
 
@@ -693,16 +431,6 @@ export const Page: React.FC<{
             ) : (
               <DarkModeIcon />
             )}
-          </NavLink>
-        </Grid>
-        <Grid item xs={xsSize} sm={smSize} sx={itemClass}>
-          <NavLink
-            tooltip={t("menu.whats-new")}
-            onClick={() => {
-              // ignore
-            }}
-          >
-            <CannyChangelog mobile={mobile} />
           </NavLink>
         </Grid>
       </Grid>
