@@ -6,7 +6,7 @@
   "license": "AGPL-3.0",
   "main": "index.js",
   "engines": {
-    "node": "^16.2.0"
+    "node": ">=20.0.0"
   },
   "scripts": {
     "ci": "npm install --force && npm run build && npm run validate",
